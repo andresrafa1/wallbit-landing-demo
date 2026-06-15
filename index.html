@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallbit — Tu app financiera all-in-one</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       WALLBIT — VARIABLES REALES (extraídas del sitio oficial)
+    ============================================================ */
+    :root {
+      /* Backgrounds */
+      --backgroundprimary:   #f1f1f1;
+      --backgroundsecondary: #14161c;
+      --card-bg:             #eeeff199;
+      --white:               #ffffff;
+
+      /* Texto */
+      --textprimary:  #14161c;
+      --textwhite:    #ffffff;
+      --textsecondary: #464851;
+
+      /* Neutrales */
+      --neutral--200: #fafafb;
+      --neutral--300: #eeeff1;
+      --neutral--400: #dee0e6;
+      --neutral--500: #a4a6b0;
+      --neutral--600: #464851;
+      --neutral--700: #202127;
+      --neutral--800: #14161c;
+
+      /* Primarios */
+      --primary--01:  #18191e;
+      --primary--02:  #2e81fd;   /* Azul acción */
+      --primary--03:  #ffc700;   /* Amarillo/gold */
+      --primary--04:  #63de77;   /* Verde */
+      --wallbit:      #0d99ff;   /* Azul Wallbit más brillante */
+
+      /* Secundarios */
+      --secondary--blue-100: #e3efff;
+      --secondary--blue-200: #c3ddff;
+      --secondary--green-100: #eef9f5;
+      --secondary--yellow-100: #fffae9;
+
+      /* Sombras */
+      --neutral-shadow--01: #19213d1a;
+      --neutral-shadow--04: #19213d2e;
+      --primary-shadow--02: #2388ff33;
+      --primary-shadow--04: #2388ff3d;
+
+      /* Overlays */
+      --dark-overlay--65: #19213da6;
+
+      /* Tipografía */
+      --font-heading: 'Geist', 'Times New Roman', sans-serif;
+      --font-body:    'Poppins', sans-serif;
+
+      /* Radios (los más usados en el sitio) */
+      --radius-btn:     80px;
+      --radius-card:    20px;
+      --radius-badge:   100px;
+      --radius-sm:      8px;
+      --radius-md:      16px;
+      --radius-lg:      24px;
+
+      /* Spacing */
+      --sp-1:  4px;  --sp-2:  8px;  --sp-3:  12px; --sp-4:  16px;
+      --sp-5:  20px; --sp-6:  24px; --sp-8:  32px; --sp-10: 40px;
+      --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--backgroundprimary);
+      color: var(--textprimary);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: var(--sp-6);
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    nav {
+      background-color: var(--backgroundsecondary);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 32px;
+      height: 32px;
+      background-color: var(--primary--02);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.05em;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--textwhite);
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-6);
+      list-style: none;
+    }
+
+    .nav-links > li > a,
+    .nav-links > li > span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral--500);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links > li > a:hover,
+    .nav-links > li > span:hover {
+      color: var(--textwhite);
+    }
+
+    .nav-chevron {
+      font-size: 10px;
+      opacity: 0.5;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary--02);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: var(--radius-btn);
+    }
+    .btn-primary:hover {
+      background-color: #1f72f4;
+      box-shadow: 0 4px 16px var(--primary-shadow--04);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--textwhite);
+      padding: 10px 20px;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid rgba(255,255,255,0.2);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.4);
+      background-color: rgba(255,255,255,0.07);
+    }
+
+    .btn-white {
+      background-color: var(--white);
+      color: var(--primary--02);
+      padding: 12px 28px;
+      border-radius: var(--radius-btn);
+      font-size: 15px;
+    }
+    .btn-white:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      transform: translateY(-1px);
+    }
+
+    .btn-lg {
+      font-size: 16px;
+      padding: 14px 32px;
+    }
+
+    /* ============================================================
+       HERO — DARK
+    ============================================================ */
+    .hero {
+      background-color: var(--backgroundsecondary);
+      padding-top: var(--sp-20);
+      padding-bottom: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* glow radial de fondo */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 30%;
+      width: 700px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(46,129,253,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-8);
+      align-items: flex-end;
+    }
+
+    .hero-content {
+      padding-bottom: var(--sp-20);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      background-color: rgba(46,129,253,0.15);
+      color: var(--wallbit);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-heading);
+      padding: 5px 14px;
+      border-radius: var(--radius-badge);
+      border: 1px solid rgba(46,129,253,0.25);
+      margin-bottom: var(--sp-5);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 60px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--textwhite);
+      margin-bottom: var(--sp-5);
+    }
+
+    .hero-title .highlight {
+      color: var(--primary--02);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--neutral--500);
+      line-height: 1.65;
+      margin-bottom: var(--sp-8);
+      max-width: 420px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      flex-wrap: wrap;
+      margin-bottom: var(--sp-8);
+    }
+
+    /* botón secundario adaptado al fondo oscuro */
+    .btn-ghost-dark {
+      background-color: rgba(255,255,255,0.07);
+      color: var(--textwhite);
+      padding: 14px 28px;
+      border-radius: var(--radius-btn);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+    .btn-ghost-dark:hover {
+      background-color: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .hero-trust-avatars {
+      display: flex;
+    }
+
+    .hero-trust-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--neutral--700);
+      border: 2px solid var(--backgroundsecondary);
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      overflow: hidden;
+    }
+    .hero-trust-avatar:first-child { margin-left: 0; }
+
+    .hero-trust-text {
+      font-size: 13px;
+      color: var(--neutral--500);
+    }
+    .hero-trust-text strong {
+      color: var(--textwhite);
+      font-weight: 600;
+    }
+
+    /* imagen oficial del hero */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      max-width: 560px;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 32px 64px rgba(0,0,0,0.5));
+    }
+
+    /* ============================================================
+       FEATURES — SECCIÓN 2
+    ============================================================ */
+    .features {
+      background-color: var(--primary--01);
+      padding: var(--sp-24) 0;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-heading);
+      color: var(--wallbit);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--sp-3);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--textwhite);
+      margin-bottom: var(--sp-4);
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--neutral--500);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: var(--sp-16);
+    }
+
+    .features-header .section-subtitle {
+      margin-inline: auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-5);
+    }
+
+    .feature-card {
+      background-color: var(--backgroundsecondary);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-card);
+      padding: var(--sp-8);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(255,255,255,0.15);
+      background-color: #1c2230;
+    }
+
+    .feature-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: var(--sp-5);
+    }
+
+    .feature-icon-wrap.blue   { background-color: rgba(46,129,253,0.15); }
+    .feature-icon-wrap.green  { background-color: rgba(99,222,119,0.15); }
+    .feature-icon-wrap.yellow { background-color: rgba(255,199,0,0.15); }
+    .feature-icon-wrap.purple { background-color: rgba(168,139,250,0.15); }
+
+    .feature-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--textwhite);
+      margin-bottom: var(--sp-3);
+    }
+
+    .feature-desc {
+      font-size: 15px;
+      color: var(--neutral--500);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       TARIFAS
+    ============================================================ */
+    .fees {
+      background-color: var(--backgroundsecondary);
+      padding: var(--sp-24) 0;
+    }
+
+    .fees-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-16);
+      align-items: center;
+    }
+
+    .fees .section-title { color: var(--textwhite); }
+    .fees .section-subtitle { color: var(--neutral--500); }
+
+    .fees-table {
+      background: var(--primary--01);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .fees-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--sp-4) var(--sp-6);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 15px;
+    }
+
+    .fees-row:last-child { border-bottom: none; }
+
+    .fees-row:nth-child(even) {
+      background-color: rgba(255,255,255,0.03);
+    }
+
+    .fees-service {
+      color: var(--neutral--500);
+      font-weight: 500;
+    }
+
+    .fees-cost {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--textwhite);
+    }
+
+    .fees-cost.free {
+      color: var(--primary--04);
+    }
+
+    /* ============================================================
+       DARK SECTION — SEGURIDAD
+    ============================================================ */
+    .security {
+      background-color: var(--backgroundsecondary);
+      padding: var(--sp-24) 0;
+      color: var(--textwhite);
+    }
+
+    .security-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-16);
+      align-items: center;
+    }
+
+    .security .section-title {
+      color: var(--textwhite);
+    }
+
+    .security .section-subtitle {
+      color: var(--neutral--500);
+      max-width: 100%;
+    }
+
+    .security-features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      margin-top: var(--sp-8);
+    }
+
+    .security-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-4);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      padding: var(--sp-5);
+      transition: background 0.2s;
+    }
+
+    .security-item:hover {
+      background: rgba(255,255,255,0.07);
+    }
+
+    .security-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(46,129,253,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .security-item-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--textwhite);
+      margin-bottom: 4px;
+    }
+
+    .security-item-desc {
+      font-size: 13px;
+      color: var(--neutral--500);
+      line-height: 1.55;
+    }
+
+    .security-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .security-card-demo {
+      background: linear-gradient(135deg, #1b2230 0%, #111827 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: var(--sp-6);
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .security-card-demo-label {
+      font-family: var(--font-heading);
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--sp-4);
+    }
+
+    .shield-big {
+      font-size: 72px;
+      text-align: center;
+      display: block;
+      margin-bottom: var(--sp-4);
+    }
+
+    .security-badges {
+      display: flex;
+      gap: var(--sp-2);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .security-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50px;
+      padding: 5px 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      font-family: var(--font-heading);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    .testimonials {
+      background-color: var(--primary--01);
+      padding: var(--sp-24) 0;
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: var(--sp-12);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-5);
+    }
+
+    .testimonial-card {
+      background: var(--backgroundsecondary);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-card);
+      padding: var(--sp-6);
+      transition: border-color 0.2s;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .testimonial-stars {
+      color: var(--primary--03);
+      font-size: 14px;
+      margin-bottom: var(--sp-3);
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--neutral--500);
+      line-height: 1.65;
+      margin-bottom: var(--sp-5);
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary--02), var(--wallbit));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: white;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--textwhite);
+    }
+
+    .testimonial-role {
+      font-size: 12px;
+      color: var(--neutral--500);
+    }
+
+    .testimonial-flag {
+      margin-left: auto;
+      font-size: 20px;
+    }
+
+    /* ============================================================
+       CTA FINAL
+    ============================================================ */
+    .cta-section {
+      background-color: var(--backgroundsecondary);
+      padding: var(--sp-24) 0;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: var(--font-heading);
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--textwhite);
+      margin-bottom: var(--sp-5);
+    }
+
+    .cta-subtitle {
+      font-size: 18px;
+      color: var(--neutral--500);
+      margin-bottom: var(--sp-8);
+      line-height: 1.6;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-3);
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-white {
+      background-color: transparent;
+      color: var(--textwhite);
+      padding: 12px 28px;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .btn-outline-white:hover {
+      border-color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .cta-note {
+      margin-top: var(--sp-5);
+      font-size: 13px;
+      color: var(--neutral--600);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background-color: var(--backgroundsecondary);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: var(--sp-16) 0 var(--sp-8);
+      color: var(--textwhite);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--sp-12);
+      margin-bottom: var(--sp-12);
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      color: var(--neutral--500);
+      line-height: 1.7;
+      margin-top: var(--sp-4);
+      max-width: 260px;
+    }
+
+    .footer-logo-text {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--textwhite);
+      letter-spacing: -0.03em;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--textwhite);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--sp-4);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--neutral--500);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--textwhite); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: var(--sp-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--neutral--600);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: var(--sp-3);
+    }
+
+    .social-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--neutral--500);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-icon:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--textwhite);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .fees-inner,
+      .security-inner { grid-template-columns: 1fr; }
+
+      .hero-title { font-size: 40px; }
+      .hero-visual { display: none; }
+      .section-title { font-size: 32px; }
+      .cta-title { font-size: 36px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <img
+            src="https://cdn.prod.website-files.com/67aca5c7e0a415189908624c/67b35f2d03f9c3d7958b5f74_616f0aed86b7bfe5acd6a19b040946c2_logoText.avif"
+            alt="Wallbit"
+            style="height: 28px; width: auto; display: block;"
+          />
+        </a>
+        <ul class="nav-links">
+          <li><span>Productos <span class="nav-chevron">▾</span></span></li>
+          <li><span>Institucional <span class="nav-chevron">▾</span></span></li>
+          <li><span>Seguridad <span class="nav-chevron">▾</span></span></li>
+          <li><a href="#">Crear</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#" class="btn btn-secondary">Ingresar</a>
+          <a href="#" class="btn btn-primary">Abre tu cuenta</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <div class="hero-content">
+          <div class="hero-tag">✦ App financiera all-in-one</div>
+          <h1 class="hero-title">
+            Tu cuenta global<br />en <span class="highlight">dólares</span>
+          </h1>
+          <p class="hero-subtitle">
+            Cobra, ahorra e invierte en una sola App.
+          </p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary btn-lg">¡Abre tu cuenta hoy!</a>
+            <a href="#" class="btn-ghost-dark">Conocer más</a>
+          </div>
+          <div class="hero-trust">
+            <div class="hero-trust-avatars">
+              <div class="hero-trust-avatar">🇦🇷</div>
+              <div class="hero-trust-avatar">🇲🇽</div>
+              <div class="hero-trust-avatar">🇨🇴</div>
+              <div class="hero-trust-avatar">🇵🇪</div>
+              <div class="hero-trust-avatar">🇨🇱</div>
+            </div>
+            <p class="hero-trust-text"><strong>+100.000 personas</strong> ya tienen su cuenta</p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            class="hero-banner-img"
+            src="https://cdn.prod.website-files.com/67aca5c7e0a415189908624c/68f8dba6035d43b4c5fc2030_hero-banner-home.webp"
+            alt="Wallbit app en smartphone con tarjeta Visa internacional"
+          />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div class="features-header">
+        <div class="section-tag">Todo en una sola app</div>
+        <h2 class="section-title">Finanzas sin fronteras</h2>
+        <p class="section-subtitle">Cuatro herramientas que antes requerían cuatro apps. Ahora todo junto, todo simple.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap blue">🌐</div>
+          <h3 class="feature-title">Cuenta global</h3>
+          <p class="feature-desc">Recibe pagos desde cualquier parte del mundo en tu cuenta global. Número de cuenta bancaria en EE.UU. real, a tu nombre.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap purple">💳</div>
+          <h3 class="feature-title">Tarjeta Visa internacional</h3>
+          <p class="feature-desc">Usá tu tarjeta Visa internacional y pagá en moneda local en más de 150 países. Sin recargos por conversión de divisa.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap green">📈</div>
+          <h3 class="feature-title">Inversiones en EE.UU.</h3>
+          <p class="feature-desc">Invertí desde 1 dólar en acciones y ETFs de las empresas más populares. Apple, Tesla, S&P 500 y más desde la app.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap yellow">💱</div>
+          <h3 class="feature-title">Retiro a moneda local</h3>
+          <p class="feature-desc">Enviá dinero a tu país en 5 minutos con la mejor cotización. Disponible en Argentina, México, Colombia, Chile y más.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFAS -->
+  <section class="fees">
+    <div class="container">
+      <div class="fees-inner">
+        <div>
+          <div class="section-tag">Tarifas</div>
+          <h2 class="section-title">Sin comisiones ocultas</h2>
+          <p class="section-subtitle">Lo que ves es lo que pagás. Sin letra chica, sin sorpresas al final del mes.</p>
+          <br />
+          <a href="#" class="btn btn-primary">Ver lista completa</a>
+        </div>
+        <div class="fees-table">
+          <div class="fees-row">
+            <span class="fees-service">Apertura de cuenta</span>
+            <span class="fees-cost free">$0</span>
+          </div>
+          <div class="fees-row">
+            <span class="fees-service">Mantenimiento mensual</span>
+            <span class="fees-cost free">$0</span>
+          </div>
+          <div class="fees-row">
+            <span class="fees-service">Recepción de pagos</span>
+            <span class="fees-cost free">$0</span>
+          </div>
+          <div class="fees-row">
+            <span class="fees-service">Tarjeta Visa virtual</span>
+            <span class="fees-cost free">$0</span>
+          </div>
+          <div class="fees-row">
+            <span class="fees-service">Tarjeta Visa física</span>
+            <span class="fees-cost">$5</span>
+          </div>
+          <div class="fees-row">
+            <span class="fees-service">Transferencia internacional</span>
+            <span class="fees-cost">Desde 0.5%</span>
+          </div>
+          <div class="fees-row">
+            <span class="fees-service">Compra de acciones/ETFs</span>
+            <span class="fees-cost free">$0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGURIDAD (dark) -->
+  <section class="security">
+    <div class="container">
+      <div class="security-inner">
+        <div>
+          <div class="section-tag" style="color: var(--wallbit);">Seguridad</div>
+          <h2 class="section-title">Tu dinero protegido<br />las 24 horas</h2>
+          <p class="section-subtitle">Infraestructura de nivel bancario para que no tengas que preocuparte por nada.</p>
+          <div class="security-features">
+            <div class="security-item">
+              <div class="security-item-icon">🔐</div>
+              <div>
+                <div class="security-item-title">Encriptación end-to-end</div>
+                <div class="security-item-desc">Tus datos y transacciones protegidos con cifrado de nivel militar en todo momento.</div>
+              </div>
+            </div>
+            <div class="security-item">
+              <div class="security-item-icon">🛡️</div>
+              <div>
+                <div class="security-item-title">Fondos segregados y asegurados</div>
+                <div class="security-item-desc">Tu dinero está separado de los fondos operativos de Wallbit y protegido por SIPC/FDIC.</div>
+              </div>
+            </div>
+            <div class="security-item">
+              <div class="security-item-icon">📲</div>
+              <div>
+                <div class="security-item-title">Autenticación en 2 pasos</div>
+                <div class="security-item-desc">Acceso protegido con 2FA, biometría y alertas en tiempo real ante cualquier actividad.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="security-visual">
+          <div class="security-card-demo">
+            <div class="security-card-demo-label">Estado del sistema</div>
+            <span class="shield-big">🛡️</span>
+            <div class="security-badges">
+              <span class="security-badge">✓ SOC 2 Type II</span>
+              <span class="security-badge">✓ PCI DSS</span>
+              <span class="security-badge">✓ ISO 27001</span>
+              <span class="security-badge">✓ SIPC Member</span>
+              <span class="security-badge">✓ 99.99% uptime</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="testimonials-header">
+        <div class="section-tag">Testimonios</div>
+        <h2 class="section-title">Más de 100.000 personas<br />ya confían en Wallbit</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Me encanta!! me funciona de 10. Muy fácil de abrir una cuenta bancaria en EEUU y soporte de muy buena calidad."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">M</div>
+            <div>
+              <div class="testimonial-name">Martina G.</div>
+              <div class="testimonial-role">Desarrolladora freelance</div>
+            </div>
+            <span class="testimonial-flag">🇦🇷</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Me ayudó mucho para recibir mi dinero de PayPal. Muy buena la aplicación, la recomiendo a todos los que trabajen remote."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">C</div>
+            <div>
+              <div class="testimonial-name">Carlos R.</div>
+              <div class="testimonial-role">Diseñador UX</div>
+            </div>
+            <span class="testimonial-flag">🇲🇽</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Muy fácil de usar, las transferencias llegan rápido y sin comisiones raras. Por fin una app que funciona para los que trabajamos con clientes en el exterior."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">S</div>
+            <div>
+              <div class="testimonial-name">Sofía T.</div>
+              <div class="testimonial-role">Consultora de marketing</div>
+            </div>
+            <span class="testimonial-flag">🇨🇴</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="cta-title">Abrí tu cuenta hoy.<br />Es gratis.</h2>
+      <p class="cta-subtitle">Menos de 5 minutos. Sin papeles, sin turnos, sin comisiones.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-white btn-lg">¡Abre tu cuenta hoy!</a>
+        <a href="#" class="btn-outline-white btn-lg">Conocer más</a>
+      </div>
+      <p class="cta-note">Disponible para Argentina, México, Colombia, Chile, Perú y más.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img
+            src="https://cdn.prod.website-files.com/67aca5c7e0a415189908624c/67b35f2d03f9c3d7958b5f74_616f0aed86b7bfe5acd6a19b040946c2_logoText.avif"
+            alt="Wallbit"
+            style="height: 28px; width: auto; display: block;"
+          />
+          <p class="footer-brand-desc">Tu app financiera all-in-one para cobrar, ahorrar e invertir en dólares desde Latinoamérica.</p>
+          <br />
+          <div class="footer-socials">
+            <a href="#" class="social-icon">𝕏</a>
+            <a href="#" class="social-icon">in</a>
+            <a href="#" class="social-icon">📷</a>
+            <a href="#" class="social-icon">💬</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Productos</div>
+          <ul class="footer-links">
+            <li><a href="#">Cuenta global</a></li>
+            <li><a href="#">Tarjeta Visa</a></li>
+            <li><a href="#">Inversiones</a></li>
+            <li><a href="#">Retiro local</a></li>
+            <li><a href="#">Pago de servicios</a></li>
+            <li><a href="#">Pago con QR</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Institucional</div>
+          <ul class="footer-links">
+            <li><a href="#">Compañía</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Trabaja con nosotros</a></li>
+            <li><a href="#">Prensa</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Soporte</div>
+          <ul class="footer-links">
+            <li><a href="#">Centro de ayuda</a></li>
+            <li><a href="#">Seguridad</a></li>
+            <li><a href="#">Políticas de privacidad</a></li>
+            <li><a href="#">Términos y condiciones</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Wallbit LLC. Todos los derechos reservados.</span>
+        <span>🇺🇸 Registrado en Delaware, EE.UU.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
